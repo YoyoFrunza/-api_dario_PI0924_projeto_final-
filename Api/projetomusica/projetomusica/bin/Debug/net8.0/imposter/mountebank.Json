@@ -1,0 +1,31 @@
+{
+  "imposters": [
+    {
+      "port": 8000,
+      "protocol": "http",
+      "stubs": [
+        {
+          "predicates": [
+            {
+              "equals": {
+                "method": "POST",
+                "path": "/bilhetes"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "is": {
+                "statuscode": 200,
+                "body": {
+                  "status": "Gateway Externo: Pagamento Processado",
+                  "code": "AUTH_SUCCESS"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

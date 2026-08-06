@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # Serviço da nossa API de Concertos
+  api-concertos:
+    build:
+      context: ./Api/projetomusica/projetomusica
+      dockerfile: Dockerfile
+    ports:
+      - "7267:8080" # Mapeia a porta 7267 do teu PC para a 8080 do contentor
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Mountebank__Url=http://mountebank:8000
+    depends_on:
+      - mountebank
+
+  # Serviço do Mountebank (Mock)
+  mountebank:
+    image: andyrue/mountebank:2.9.1
+    ports:
+      - "2525:2525" # Interface administrativa
+      - "8000:8000" # Porta do nosso mock de bilhetes
+    volumes:
+      - ./Api/projetomusica/projetomusica/imposter:/imposter
+    command: mb start --configfile /imposter/mountebank.Json

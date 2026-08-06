@@ -1,0 +1,55 @@
+@projetomusica_HostAddress = https://localhost:7267
+@token = cola_aqui_o_token_devolvido_pelo_login
+
+### 1. Login (obter token JWT)
+POST {{projetomusica_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "dario",
+  "password": "musica123"
+}
+
+### 2. Listar concertos
+GET {{projetomusica_HostAddress}}/api/concertos
+Authorization: Bearer {{token}}
+
+### 3. Consultar concerto por nome
+GET {{projetomusica_HostAddress}}/api/concertos/Rock in Rio
+Authorization: Bearer {{token}}
+
+### 4. Criar concerto
+POST {{projetomusica_HostAddress}}/api/concertos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Metallica",
+  "bilhetesDisponiveis": 30,
+  "preco": 95.5
+}
+
+### 5. Atualizar concerto
+PUT {{projetomusica_HostAddress}}/api/concertos/Metallica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Metallica",
+  "bilhetesDisponiveis": 25,
+  "preco": 99.9
+}
+
+### 6. Remover concerto
+DELETE {{projetomusica_HostAddress}}/api/concertos/Metallica
+Authorization: Bearer {{token}}
+
+### 7. Comprar bilhetes
+POST {{projetomusica_HostAddress}}/api/bilhetes/comprar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nomeConcerto": "Coldplay",
+  "quantidade": 2
+}
